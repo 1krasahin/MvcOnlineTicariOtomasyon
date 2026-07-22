@@ -1,0 +1,47 @@
+﻿@model StajProject.Models.Siniflar.Urun
+@{
+    ViewBag.Title = "UrunGetir";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="p-4">
+    <h2>Ürün Güncelleme Sayfası</h2>
+    <br />
+    @using (Html.BeginForm("UrunGüncelle", "Urun", FormMethod.Post))
+    {
+        <form method="post">
+            <div class="mb-3">
+
+                @Html.HiddenFor(x=>x.Urunİd)
+
+                @Html.LabelFor(x => x.UrunAd, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.UrunAd, new { @class = "form-control" })
+                <br />
+                @Html.LabelFor(x => x.Marka, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.Marka, new { @class = "form-control" })
+                <br />
+                @Html.LabelFor(x => x.Stok, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.Stok, new { @class = "form-control" })
+                <br />
+                @Html.LabelFor(x => x.AlisFiyatı, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AlisFiyatı, new { @class = "form-control" })
+                <br />
+                @Html.LabelFor(x => x.SatisFiyatı, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.SatisFiyatı, new { @class = "form-control" })
+                <br />
+                @Html.LabelFor(x => x.Kategori.KategoriAd, new { @class = "form-label" })
+                @Html.DropDownListFor(x => x.Kategoriid, (List<SelectListItem>)ViewBag.deger1, new { @class = "form-control" })
+                @* 
+                    @Html.TextBoxFor(x => x.Kategoriid, new { @class = "form-control" })
+                *@
+                <br />
+                @Html.LabelFor(x => x.UrunGorsel, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.UrunGorsel, new { @class = "form-control" })
+
+            </div>
+
+            <button class="btn btn-warning">Güncelle</button>
+        </form>
+    }
+
+</div>

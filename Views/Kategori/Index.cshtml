@@ -1,0 +1,42 @@
+﻿@using StajProject.Models.Siniflar
+@model List<Kategori>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Kategoriler</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Kategori Adı</th>
+                    <th>Sil</th>
+                    <th>Güncelle</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td>@k.Kategoriİd</td>
+                        <td>@k.KategoriAd</td>
+                        <td>
+                            <a href="/Kategori/KategoriSil/@k.Kategoriİd" class="btn btn-danger btn-sm">Sil</a>
+                        </td>
+                        <td>
+                            <a href="/Kategori/KategoriGetir/@k.Kategoriİd" class="btn btn-success btn-sm">Güncelle</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <a href="/Kategori/KategoriEkle" class="btn btn-primary">Yeni Kategori Ekle</a>
+</div>

@@ -30,8 +30,9 @@ namespace StajProject.Models.Siniflar
         [StringLength(250)]
         public string UrunGorsel { get; set; }
         
+        public int Kategoriid { get; set; }
         //bir ürünün bir tane kategroisi olabilir.
-        public Kategori Kategori { get; set; }
+        public virtual Kategori Kategori { get; set; }
 
         public ICollection<SatisHareket> satisHarekets { get; set; }
     }
