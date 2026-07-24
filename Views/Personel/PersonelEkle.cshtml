@@ -1,0 +1,29 @@
+﻿@model StajProject.Models.Siniflar.Personel
+@{
+    ViewBag.Title = "PersonelEkle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="p-4">
+    <h2>Personel Ekleme Sayfası</h2>
+    <br />
+
+    <form method="post">
+        <div class="mb-3">
+            @Html.LabelFor(x => x.PersonelAd, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.PersonelAd, new { @class = "form-control" })
+            <br />
+            @Html.LabelFor(x => x.PersonelSoyad, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.PersonelSoyad, new { @class = "form-control" })
+            <br />
+            @Html.LabelFor(x => x.PersonelGorsel, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.PersonelGorsel, new { @class = "form-control" })
+            <br />
+            @Html.LabelFor(x => x.Departman, new { @class = "form-label" })
+            @Html.DropDownListFor(x => x.Departmanid, (List<SelectListItem>) ViewBag.dgr1,new { @class = "form-control" })
+            <br />
+        </div>
+
+        <button class="btn btn-info">Kaydet</button>
+    </form>
+    </div>

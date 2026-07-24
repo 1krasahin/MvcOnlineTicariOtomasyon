@@ -14,7 +14,7 @@ namespace StajProject.Models.Siniflar
         [Key]
         public int Urunİd { get; set; }
 
-        [Column (TypeName="Varchar")]   //Tür Belirler
+        [Column(TypeName = "Varchar")]   //Tür Belirler
         [StringLength(30)]              //Uzunluk belirler.
         public string UrunAd { get; set; }
 
@@ -29,7 +29,7 @@ namespace StajProject.Models.Siniflar
         [Column(TypeName = "Varchar")]
         [StringLength(250)]
         public string UrunGorsel { get; set; }
-        
+
         public int Kategoriid { get; set; }
         //bir ürünün bir tane kategroisi olabilir.
         public virtual Kategori Kategori { get; set; }
@@ -37,4 +37,3 @@ namespace StajProject.Models.Siniflar
         public ICollection<SatisHareket> satisHarekets { get; set; }
     }
 }
-

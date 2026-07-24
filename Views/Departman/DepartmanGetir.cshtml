@@ -1,0 +1,22 @@
+﻿@model StajProject.Models.Siniflar.Departman
+@{
+    ViewBag.Title = "DepartmanGetir";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <h2>Departman Güncelleme Sayfası</h2>
+    <br />
+
+    @using (Html.BeginForm("DepartmanGüncelle", "Departman", FormMethod.Post))
+    {
+        <div class="mb-3">
+            @Html.LabelFor(x => x.DepartmanAd, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.DepartmanAd, new { @class = "form-control" })
+            @Html.HiddenFor(x => x.Departmanİd)
+
+        </div>
+
+        <button type="submit" class="btn btn-info text-white">Güncelle</button>
+    }
+</div>

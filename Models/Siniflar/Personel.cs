@@ -10,25 +10,26 @@ namespace StajProject.Models.Siniflar
 {
     public class Personel
     {
-        //Veri tabanına PERSONEL tablosu oluşturuyor
         [Key]
         public int Personelİd { get; set; }
 
         [Column(TypeName = "Varchar")]
         [StringLength(30)]
         public string PersonelAd { get; set; }
-        
+
         [Column(TypeName = "Varchar")]
-        [StringLength(30)] 
+        [StringLength(30)]
         public string PersonelSoyad { get; set; }
-        
+
         [Column(TypeName = "Varchar")]
         [StringLength(250)]
         public string PersonelGorsel { get; set; }
 
         public ICollection<SatisHareket> satisHarekets { get; set; }
 
-        public Departman Departman { get; set; }
+        public int Departmanid { get; set; }
 
+        [ForeignKey("Departmanid")]
+        public virtual Departman Departman { get; set; }
     }
 }

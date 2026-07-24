@@ -1,0 +1,30 @@
+﻿
+@model StajProject.Models.Siniflar.Cariler
+@{
+    ViewBag.Title = "YeniCari";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="p-4">
+    <h2>Yeni Cari Sayfası</h2>
+    <br />
+    @using (Html.BeginForm("CariGüncelle", "Cari", FormMethod.Post))
+    {
+        <div class="mb-3">
+            @Html.HiddenFor(x => x.Cariİd)
+            @Html.LabelFor(x => x.CariAd, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.CariAd, new { @class = "form-control" })
+            <br />
+            @Html.LabelFor(x => x.CariSoyad, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.CariSoyad, new { @class = "form-control" })
+            <br />
+            @Html.LabelFor(x => x.CariMail, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.CariMail, new { @class = "form-control" })
+            <br />
+            @Html.LabelFor(x => x.CariSehir, new { @class = "form-label" })
+            @Html.TextBoxFor(x => x.CariSehir, new { @class = "form-control" })
+            <br />
+        </div>
+    <button class="btn btn-info">Kaydet</button>
+    }
+</div>

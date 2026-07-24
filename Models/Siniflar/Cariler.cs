@@ -19,17 +19,17 @@ namespace StajProject.Models.Siniflar
         public string CariAd { get; set; }
 
         [Column(TypeName = "Varchar")]   
-        [StringLength(30)]
+        [StringLength(30,ErrorMessage ="En fazla 30 karakter yazabilirsiniz.")]
         public string CariSoyad { get; set; }
         
         [Column(TypeName = "Varchar")]  
         [StringLength(13)]
         public string CariSehir { get; set; }
 
-        [Column(TypeName = "Varchar")]   
+        [Column(TypeName = "Varchar")]
         [StringLength(30)]
         public string CariMail { get; set; }
-
+        public bool Durum { get; set; }
         public ICollection<SatisHareket> satisHarekets { get; set; }
 
     }

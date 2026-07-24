@@ -1,0 +1,47 @@
+﻿@using StajProject.Models.Siniflar
+@model  List<SatisHareket>
+@{
+    ViewBag.Title = "MüsteriSatis";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<div class="container-fluid px-4 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2> Satış Sayfası</h2>
+    </div>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active">Müşteri Adı : @ViewBag.cari</li>
+    </ol>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Satış İd</th>
+                    <th>Ürün</th>
+                    <th>Personel</th>
+                    <th>Fiyat</th>
+                    <th>Adet</th>
+                    <th>Toplam Fiyat</th>
+                    <th>Tarih</th>
+                    <tH>Yazdır</tH>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@x.Satisİd</td>
+                        <td>@x.Urun.UrunAd</td>
+                        <td>@x.Personel.PersonelAd  @x.Personel.PersonelSoyad</td>
+                        <td>@x.Fiyat</td>
+                        <td>@x.Adet</td>
+                        <td>@x.ToplamTutar</td>
+                        <td>@x.Tarih</td>
+                        <td><a href="" class="btn btn-default" style="background-color:cadetblue">Yazdır</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

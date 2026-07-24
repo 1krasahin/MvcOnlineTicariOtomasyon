@@ -22,14 +22,14 @@ namespace StajProject.Controllers
         public ActionResult UrunEkle()
         {
             List<SelectListItem> deger1 = (from x in c.kategoris.ToList()
-                                          select new SelectListItem 
-                                          {
-                                              Text=x.KategoriAd,
-                                              Value=x.Kategoriİd.ToString()
-                                          }).ToList();
-            
+                                           select new SelectListItem
+                                           {
+                                               Text = x.KategoriAd,
+                                               Value = x.Kategoriİd.ToString()
+                                           }).ToList();
+
             ViewBag.Deger1 = deger1;
-            
+
             return View();
         }
         [HttpPost]
@@ -59,20 +59,20 @@ namespace StajProject.Controllers
 
             ViewBag.Deger1 = deger1;
 
-            var urundegr=c.Uruns.Find(id);
-            return View("UrunGetir",urundegr);
+            var urundegr = c.Uruns.Find(id);
+            return View("UrunGetir", urundegr);
         }
-        public ActionResult UrunGüncelle(Urun p) 
+        public ActionResult UrunGüncelle(Urun p)
         {
             var urn = c.Uruns.Find(p.Urunİd);
             urn.AlisFiyatı = p.AlisFiyatı;
             urn.SatisFiyatı = p.SatisFiyatı;
-            urn.Kategoriid=p.Kategoriid;
-            urn.Marka=p.Marka;  
-            urn.Stok=p.Stok;
+            urn.Kategoriid = p.Kategoriid;
+            urn.Marka = p.Marka;
+            urn.Stok = p.Stok;
             urn.UrunAd = p.UrunAd;
             urn.Urunİd = p.Urunİd;
-            urn.UrunGorsel=p.UrunGorsel;
+            urn.UrunGorsel = p.UrunGorsel;
             c.SaveChanges();
             return RedirectToAction("Index");
 
@@ -81,5 +81,3 @@ namespace StajProject.Controllers
     }
 
 }
-
-
