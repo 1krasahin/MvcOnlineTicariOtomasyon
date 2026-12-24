@@ -1,0 +1,50 @@
+@using StajProject.Models.Siniflar
+@model List<Faturalar>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<div class="container-fluid px-4 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Faturalar</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>SeriNO</th>
+                    <th>SıraNO</th>
+                    <th>VergiDairesi</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>Teslim Eden </th>
+                    <th>Teslim Alan</th>
+                    <th>Güncelle</th>
+                    <th>Detaylar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td>@k.Faturaİd</td>
+                        <td>@k.FaturaSeriNo</td>
+                        <td>@k.FaturaSıraNo</td>
+                        <td>@k.VergiDairesi</td>
+                        <td>@k.Tarih</td>
+                        <td>@k.Saat</td>
+                        <td>@k.TeslimEden</td>
+                        <td>@k.TeslimAlan</td>
+                        <td><a href="/Fatura/FaturaGüncelle/@k.Faturaİd" class="btn btn-danger btn-sm">Güncelle</a></td>
+                        <td><a href="/Fatura/FaturaDetay/@k.Faturaİd" class="btn btn-success btn-sm">Detay</a> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <a href="/Departman/DepartmanEkle" class="btn btn-primary">Yeni Departman Ekle</a>
+</div>
+

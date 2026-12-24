@@ -21,7 +21,11 @@ namespace StajProject.Models.Siniflar
         [Column(TypeName = "Varchar")] 
         [StringLength(6)] 
         public string FaturaSıraNo { get; set; }
-        public DateTime Tarih { get; set; }
+
+
+        [Column(TypeName = "char")]
+        [StringLength(5)]
+        public string Tarih { get; set; }
         public DateTime Saat { get; set; }
 
         [Column(TypeName = "Varchar")]  
@@ -35,6 +39,8 @@ namespace StajProject.Models.Siniflar
         [Column(TypeName = "Varchar")]
         [StringLength(30)] 
         public string TeslimAlan { get; set; }
+
+        public decimal toplamTutar { get; set; }
 
         //her fatura bir faturakalemine sahiptir.
         public ICollection<FaturaKalem> FaturaKalems { get; set; }

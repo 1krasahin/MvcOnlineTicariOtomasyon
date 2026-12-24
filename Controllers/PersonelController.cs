@@ -61,5 +61,9 @@ namespace StajProject.Controllers
 
             return RedirectToAction("Index");
         }
+        public ActionResult PersonelListe()
+        {
+            return View();
+        }
     }
 }
